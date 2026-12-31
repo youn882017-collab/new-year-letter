@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9dfcf">
+  <title>การ์ดปีใหม่ 2027</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="card-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <audio id="card-music" src="audio/quiet-letter.wav" preload="auto" loop playsinline></audio>
+  <main>
+    <section class="cover" id="cover" aria-label="ซองการ์ดปีใหม่">
+      <div class="cover-inner">
+        <div class="eyebrow"><span></span> A NEW YEAR LETTER <span></span></div>
+        <div class="stationery" aria-hidden="true">
+          <div class="kraft-envelope"><div class="kraft-fold"></div></div>
+          <div class="invitation">
+            <div class="kraft-tag"><span class="tag-hole"></span><span>2027</span></div>
+            <div class="invitation-type">
+              <span class="invitation-small">A LETTER FOR YOU</span>
+              <span class="invitation-title">Happy New Year</span>
+              <span class="invitation-year">2027</span>
+              <span class="invitation-rule"></span>
+            </div>
+          </div>
+          <svg class="ribbon" viewBox="0 0 340 110" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gold-ribbon" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#765022"/><stop offset=".23" stop-color="#c29a50"/>
+                <stop offset=".46" stop-color="#efd292"/><stop offset=".66" stop-color="#a47633"/>
+                <stop offset="1" stop-color="#765022"/>
+              </linearGradient>
+            </defs>
+            <path d="M-12 77 C35 94 90 85 109 52 C123 28 100 7 75 14 C42 23 52 55 91 60 C136 67 166 39 204 28 C246 16 274 37 304 15 L329 -5 L338 5 C295 58 260 30 223 38 C179 47 155 80 101 75 C49 70 31 30 67 11 C100 -7 134 17 118 48 C97 91 45 108 -12 92Z" fill="url(#gold-ribbon)"/>
+            <path d="M207 30 Q155 44 103 70 L98 76 L106 79 Q154 51 215 38Z" fill="url(#gold-ribbon)"/>
+          </svg>
+        </div>
+        <p class="cover-caption">ถึงแฟนเค้าไอตี้ตัวจิ๋ว</p>
+        <button class="open-button" id="open-card" type="button">เปิดการ์ดปีใหม่ <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <article id="card" class="card" hidden>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+        <span class="music-icon" aria-hidden="true">♪</span><span id="music-label">เปิดเพลง</span>
+      </button>
+      <p id="music-status" class="music-status" role="status" aria-live="polite" hidden></p>
+      <header class="hero">
+        <div class="paper-tag" aria-hidden="true"><span>2027</span></div>
+        <div class="eyebrow"><span></span> OUR NEW YEAR <span></span></div>
+        <svg class="botanical" viewBox="0 0 120 70" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 61 Q48 42 104 11 M37 47 Q38 33 30 24 M58 37 Q69 25 73 11 M75 28 Q91 28 108 22" fill="none" stroke="#687347" stroke-width="1.6" stroke-linecap="round"/>
+          <g fill="#829361">
+            <path d="M35 43 Q16 43 14 27 Q31 27 35 43Z"/>
+            <path d="M40 43 Q32 26 33 18 Q47 25 40 43Z"/>
+            <path d="M51 40 Q49 24 57 17 Q64 30 51 40Z"/>
+            <path d="M65 33 Q59 17 68 8 Q78 19 65 33Z"/>
+          </g>
+          <g fill="#a1aa78">
+            <path d="M47 43 Q60 40 70 48 Q58 56 47 43Z"/>
+            <path d="M70 31 Q86 30 94 39 Q78 44 70 31Z"/>
+            <path d="M83 23 Q82 9 92 4 Q99 15 83 23Z"/>
+            <path d="M94 18 Q99 5 112 5 Q111 17 94 18Z"/>
+            <path d="M91 27 Q105 21 116 25 Q107 35 91 27Z"/>
+          </g>
+        </svg>
+        <h1><span>Happy</span> <span>New</span> <span>Year</span> <em>2027</em></h1>
+        <p class="names" id="names"></p>
+        <figure class="hero-photo"><button class="photo-trigger" id="hero-zoom" type="button" aria-label="ขยายรูปคู่ของเรา"><img id="hero-image" alt="รูปคู่ของเรา"></button></figure>
+        <p class="scroll-hint">เลื่อนลงเพื่ออ่านข้อความ <span aria-hidden="true">↓</span></p>
+      </header>
+      <div class="messages" id="messages"></div>
+      <section class="gallery" id="gallery" aria-labelledby="gallery-title" hidden>
+        <div class="gallery-heading">
+          <div class="eyebrow"><span></span> PHOTO COLLECTION <span></span></div>
+          <h2 id="gallery-title"></h2>
+          <p id="gallery-subtitle"></p>
+        </div>
+        <div class="photo-strips" id="photo-strips"></div>
+      </section>
+      <footer class="ending">
+        <span class="ending-heart" aria-hidden="true">♡</span><p id="signoff"></p>
+        <button id="close-card" class="text-button" type="button">กลับไปหน้าซองจดหมาย ↑</button>
+      </footer>
+    </article>
+  </main>
+  <dialog id="photo-dialog" class="photo-dialog" aria-label="รูปความทรงจำ">
+    <button id="photo-close" class="photo-close" type="button" aria-label="ปิดรูป">×</button>
+    <figure><img id="zoom-image" alt=""></figure>
+  </dialog>
+</body>
+</html>
